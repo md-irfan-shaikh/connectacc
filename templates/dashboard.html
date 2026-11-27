@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block title %}Dashboard · CampusConnect{% endblock %}
+{% block content %}
+<section class="hero"><div><div class="eyebrow">CAMPUS UPDATES / {{ session.get('department')|upper }}</div><h1>Department Notice Board</h1><p>Find announcements, academic updates and events from your campus.</p></div><div class="hero-art">✦<span>✧</span><b>CC</b></div></section>
+<section class="stats">
+  <article class="stat-card"><div class="stat-icon blue">▤</div><div><strong>{{ stats.total }}</strong><span>Total notices</span></div></article>
+  <article class="stat-card"><div class="stat-icon amber">★</div><div><strong>{{ stats.important }}</strong><span>Important notices</span></div></article>
+  <article class="stat-card"><div class="stat-icon green">▦</div><div><strong>{{ stats.departments }}</strong><span>Departments active</span></div></article>
+</section>
+<section class="board">
+  <div class="board-heading"><div><div class="eyebrow">LATEST UPDATES</div><h2>Notices & announcements</h2></div><span class="live-pill"><i></i> Live board</span></div>
+  <form class="filters" method="GET">
+    <div class="search-field"><span>⌕</span><input name="q" value="{{ q }}" placeholder="Search title, keyword or department..."></div>
+    <select name="department"><option>All</option>{% for d in departments %}<option value="{{ d }}" {% if selected_department==d %}selected{% endif %}>{{ d }}</option>{% endfor %}</select>
+    <select name="category"><option>All</option>{% for c in categories %}<option value="{{ c }}" {% if selected_category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+    <input type="hidden" name="tab" value="{{ tab }}"><button class="btn btn-primary">Apply</button>
+  </form>
+  <div class="tabs"><a class="{% if tab=='All' %}active{% endif %}" href="{{ url_for('dashboard', q=q, department=selected_department, category=selected_category, tab='All') }}">All notices</a><a class="{% if tab=='Important' %}active{% endif %}" href="{{ url_for('dashboard', q=q, department=selected_department, category=selected_category, tab='Important') }}">★ Important</a></div>
+  {% if notices %}
+  <div class="notice-grid">
+    {% for n in notices %}
+    <article class="notice-card">
+      <div class="card-top"><span class="category {{ n.category|lower }}">{{ n.category }}</span>{% if n.is_important %}<span class="important">★ IMPORTANT</span>{% endif %}</div>
+      <h3>{{ n.title }}</h3><p>{{ n.description }}</p>
+      <div class="meta"><span>▦ {{ n.department }}</span><span>◷ {{ n.created_at[:10] }}</span></div>
+      {% if n.deadline %}<div class="deadline">Deadline: <b>{{ n.deadline }}</b></div>{% endif %}
+      <div class="card-bottom"><span>Posted by {{ n.author }}</span>{% if n.attachment %}<a href="{{ url_for('uploaded_file', filename=n.attachment) }}">↓ PDF attachment</a>{% endif %}</div>
+      {% if session.get('role')=='admin' %}<div class="admin-actions"><a href="{{ url_for('edit_notice', notice_id=n.id) }}">Edit notice</a><form method="POST" action="{{ url_for('delete_notice', notice_id=n.id) }}" onsubmit="return confirm('Delete this notice permanently?')"><button class="link-danger">Delete</button></form></div>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<div class="empty"><div>⌕</div><h3>No notices found</h3><p>Try a different keyword or filter.</p></div>{% endif %}
+</section>
+{% endblock %}

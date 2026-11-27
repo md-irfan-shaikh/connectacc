@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}{{ code }} · CampusConnect{% endblock %}
+{% block content %}<section class="empty error-page"><div>{{ code }}</div><h2>Something went wrong</h2><p>{{ message }}</p><a class="btn btn-primary" href="{{ url_for('dashboard') }}">Return to dashboard</a></section>{% endblock %}

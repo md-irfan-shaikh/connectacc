@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CampusConnect{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('dashboard') if session.get('user_id') else url_for('login') }}">
+    <span class="brand-mark">CC</span><span><b>CampusConnect</b><small>Virtual Department Notice Board</small></span>
+  </a>
+  {% if session.get('user_id') %}
+  <nav class="nav-actions">
+    <span class="user-chip"><span class="avatar">{{ session.get('name','U')[0]|upper }}</span><span>{{ session.get('name') }}<small>{{ session.get('role')|title }} · {{ session.get('department') }}</small></span></span>
+    {% if session.get('role') == 'admin' %}<a class="btn btn-primary" href="{{ url_for('create_notice') }}">＋ Publish notice</a>{% endif %}
+    <a class="btn btn-light" href="{{ url_for('logout') }}">Sign out</a>
+  </nav>
+  {% endif %}
+</header>
+<main class="page-wrap">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="flash-stack">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">CampusConnect <span>•</span> Virtual Department Notice Board <span>•</span> {{ current_year }} Student Project</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

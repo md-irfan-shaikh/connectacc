@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Create account · CampusConnect{% endblock %}
+{% block content %}
+<section class="auth-layout single-auth"><div class="auth-card"><div class="eyebrow">STUDENT REGISTRATION</div><h2>Create your account</h2><p class="muted">Register to view notices for your department.</p>
+<form method="POST" class="form-stack"><label>Full name<input name="name" required minlength="2" placeholder="Your name"></label><label>Email address<input type="email" name="email" required placeholder="you@college.edu"></label><label>Password<input type="password" name="password" required minlength="8" placeholder="At least 8 characters"></label><label>Department<select name="department" required>{% for d in departments %}<option>{{ d }}</option>{% endfor %}</select></label><button class="btn btn-primary btn-wide">Create account →</button></form><p class="auth-bottom">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p></div></section>
+{% endblock %}

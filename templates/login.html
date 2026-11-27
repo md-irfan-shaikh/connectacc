@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Sign in · CampusConnect{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-intro"><div class="eyebrow">YOUR CAMPUS. ONE BOARD.</div><h1>Stay informed.<br><span>Stay connected.</span></h1><p>One reliable place for academic updates, examination notices, department events and important announcements.</p><div class="intro-points"><span>✓ Verified department updates</span><span>✓ Search notices in seconds</span><span>✓ Important deadlines at a glance</span></div></div>
+  <div class="auth-card"><div class="eyebrow">WELCOME BACK</div><h2>Sign in to CampusConnect</h2><p class="muted">Use your student or administrator account.</p>
+    <form method="POST" class="form-stack"><label>Email address<input type="email" name="email" placeholder="you@college.edu" required></label><label>Password<input type="password" name="password" placeholder="Enter password" required></label><button class="btn btn-primary btn-wide">Sign in <span>→</span></button></form>
+    <p class="auth-bottom">New student? <a href="{{ url_for('register') }}">Create an account</a></p>
+    <div class="demo-box"><b>Demo accounts</b><span>Admin: admin@campusconnect.test / Admin@123</span><span>Student: student@campusconnect.test / Student@123</span></div>
+  </div>
+</section>
+{% endblock %}

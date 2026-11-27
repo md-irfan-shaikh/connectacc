@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{ 'Edit' if notice else 'Publish' }} notice · CampusConnect{% endblock %}
+{% block content %}
+<section class="form-page"><a class="back-link" href="{{ url_for('dashboard') }}">← Back to dashboard</a><div class="form-panel"><div class="eyebrow">ADMINISTRATION / NOTICE MANAGEMENT</div><h1>{{ 'Edit notice' if notice else 'Publish a new notice' }}</h1><p class="muted">Share a clear, useful update with the right department.</p>
+<form method="POST" enctype="multipart/form-data" class="form-stack">
+<label>Notice title<input name="title" maxlength="100" required value="{{ notice.title if notice else '' }}" placeholder="e.g. End-semester examination schedule"></label>
+<div class="two-col"><label>Department<select name="department">{% for d in departments %}<option {% if notice and notice.department==d %}selected{% elif not notice and d=='Computer Science' %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></label><label>Category<select name="category">{% for c in categories %}<option {% if notice and notice.category==c %}selected{% elif not notice and c=='Academic' %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label></div>
+<label>Description<textarea name="description" rows="6" maxlength="1500" required placeholder="Write the full announcement and any instructions...">{{ notice.description if notice else '' }}</textarea></label>
+<div class="two-col"><label>Last date / deadline<input type="date" name="deadline" value="{{ notice.deadline if notice else '' }}"></label><label>Attach PDF (max 8 MB)<input type="file" name="attachment" accept="application/pdf"></label></div>
+<label class="check-row"><input type="checkbox" name="important" {% if notice and notice.is_important %}checked{% endif %}> Mark this as an important notice</label>
+{% if notice and notice.attachment %}<p class="muted">Current attachment: {{ notice.attachment }}</p>{% endif %}
+<div class="form-actions"><a class="btn btn-light" href="{{ url_for('dashboard') }}">Cancel</a><button class="btn btn-primary">{{ 'Save changes' if notice else 'Publish notice' }} →</button></div>
+</form></div></section>
+{% endblock %}
